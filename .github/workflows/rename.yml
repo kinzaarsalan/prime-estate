@@ -1,0 +1,16 @@
+name: Rename site to index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv -f real-estate-website.html index.html
+          git config user.name "kinzaarsalan"
+          git config user.email "aibckinza@gmail.com"
+          git add -A
+          git commit -m "Publish site as index.html"
+          git push
